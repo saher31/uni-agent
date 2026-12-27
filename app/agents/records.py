@@ -8,6 +8,7 @@ from langgraph.graph import START, MessagesState, StateGraph
 from langgraph.prebuilt import ToolNode, tools_condition
 
 from app.config import settings
+from app.agents.prompts import RECORDS_PROMPT
 
 # ---------- tools ----------
 # student_id comes from config, not from Claude
@@ -33,13 +34,6 @@ tools = [get_my_grades, get_my_schedule, get_my_fees]
 
 
 # ---------- model ----------
-PROMPT = """You are a student services assistant at a university.
-Use the tools to answer questions about grades, schedule and fees.
-Only use the data from the tools, never guess.
-The tools always return the data of the logged-in student only.
-If asked about any other student, do not call the tools, say you can't share it.
-Reply in the same language as the student."""
-
 llm = ChatAnthropic(
     model="claude-haiku-5-5",
     api_key=settings.anthropic_api_key,
@@ -47,7 +41,7 @@ llm = ChatAnthropic(
 
 # ---------- graph ----------
 def agent(state: MessagesState):
-    messages = [("system", PROMPT)] + state["messages"]
+    messages = [("system", RECORDS_PROMPT)] + state["messages"]
     return {"messages": [llm.invoke(messages)]}
 
 # START -> agent -> tools -> agent -> END

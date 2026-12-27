@@ -8,9 +8,12 @@ dependencies = [
     "fastapi[standard]>=0.162.5",
     "langchain>=1.4.10",
     "langchain-anthropic>=1.7.10",
+    "langchain-huggingface>=1.2.3",
+    "langchain-qdrant>=1.1.0",
     "psycopg[binary]>=3.3.10",
     "pydantic-settings>=2.15.0",
     "python-dotenv>=1.2.4",
+    "sentence-transformers>=6.3.0",
     "sqlalchemy>=2.0.59",
 ]
 
